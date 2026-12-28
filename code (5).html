@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeyyStore - Aplikasi Premium & Top Up Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #121620;
+      --surface-2: #181e2c;
+      --border: #242d40;
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 11, 16, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #ec4899);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cart-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .cart-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .cart-count {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 600px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .card-cat {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .variant-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .price-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .price-value {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-wa {
+      background: var(--accent);
+      color: #052e16;
+      width: 100%;
+      padding: 13px;
+      font-size: 0.95rem;
+    }
+
+    .btn-wa:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Empty State */
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cart-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item-info strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .cart-item-info span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .remove-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .pay-box {
+      background: #0d111a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    /* QRIS disembunyikan default */
+    .qris-section {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .qris-section.show {
+      display: block;
+    }
+
+    .qris-placeholder {
+      width: 180px;
+      height: 180px;
+      margin: 10px auto 6px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .toggle-qris-btn {
+      margin-top: 10px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .toggle-qris-btn:hover {
+      background: rgba(99, 102, 241, 0.28);
+    }
+
+    .pay-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-badge">⚡</div>
+        <span>ZeyyStore</span>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari aplikasi atau game (mis: Alight Motion, FF, ML, Netflix)..." />
+      </div>
+
+      <button class="cart-btn" id="openCartBtn">
+        <span>🛒 Keranjang</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="hero-tag">● Proses Cepat & Terpercaya</span>
+        <h1>Aplikasi Premium & Top Up Game Murah</h1>
+        <p>Tersedia Alight Motion, CapCut, Netflix, Canva, Wink, Spotify, serta top up FF, ML, PUBG, Genshin, dan lainnya mulai Rp1.000 hingga Rp1.000.000.</p>
+      </div>
+      <div>
+        <button class="btn btn-primary" style="padding: 12px 20px;" onclick="openCheckout()">Bayar via QRIS / WA</button>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-cat="all">Semua Produk</button>
+      <button class="tab-btn" data-cat="app">Aplikasi Premium</button>
+      <button class="tab-btn" data-cat="game">Top Up Game</button>
+    </div>
+
+    <section class="grid" id="productGrid"></section>
+  </main>
+
+  <footer>
+    <p>© 2026 ZeyyStore • Pembayaran resmi hanya ke nomor <strong>+62 815-7306-4755</strong> (QRIS / E-Wallet / WhatsApp).</p>
+  </footer>
+
+  <!-- Modal Keranjang & Pembayaran -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Checkout & Pembayaran</div>
+        <button class="close-btn" onclick="closeCheckout()">✕</button>
+      </div>
+
+      <div class="cart-list" id="cartList"></div>
+
+      <!-- Nama Pembeli selalu tampil -->
+      <div class="form-group">
+        <label for="buyerName">Nama Pembeli</label>
+        <input type="text" id="buyerName" placeholder="Masukkan nama kamu" />
+      </div>
+
+      <!-- Khusus Aplikasi Premium: Jumlah Stok -->
+      <div class="form-group" id="apkQtyGroup" style="display:none;">
+        <label for="apkQty">Jumlah Stok (APK)</label>
+        <input type="number" id="apkQty" min="1" value="1" placeholder="Contoh: 10" oninput="updateCartUI()" />
+      </div>
+
+      <!-- Khusus Top Up Game: ID Game -->
+      <div class="form-group" id="gameIdGroup" style="display:none;">
+        <label for="gameId">ID Game</label>
+        <input type="text" id="gameId" placeholder="Contoh: 12345678" />
+      </div>
+
+      <!-- Email selalu tampil (untuk APK maupun Top Up) -->
+      <div class="form-group">
+        <label for="buyerEmail">Email</label>
+        <input type="email" id="buyerEmail" placeholder="Contoh: email@gmail.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="paymentMethod">Metode Pembayaran</label>
+        <select id="paymentMethod" onchange="handlePaymentChange()">
+          <option value="DANA (+62 815-7306-4755)">DANA</option>
+          <option value="GoPay (+62 815-7306-4755)">GoPay</option>
+          <option value="OVO (+62 815-7306-4755)">OVO</option>
+          <option value="QRIS (+62 815-7306-4755)">QRIS (All E-Wallet & Bank)</option>
+        </select>
+      </div>
+
+      <div class="pay-box">
+        <div style="font-size:0.82rem; color:var(--muted);">Transfer / Kirim Pembayaran ke Nomor Resmi</div>
+        <div class="pay-number">
+          <span>+62 815-7306-4755</span>
+          <button class="copy-btn" type="button" onclick="copyNumber()">Salin</button>
+        </div>
+
+        <button class="toggle-qris-btn" type="button" id="toggleQrisBtn" onclick="toggleQris()">
+          Tampilkan QRIS
+        </button>
+
+        <!-- Bagian QRIS tersembunyi sampai tombol diklik atau metode QRIS dipilih -->
+        <div class="qris-section" id="qrisSection">
+          <div style="font-size:0.78rem; color:var(--muted);">Scan QRIS di bawah ini</div>
+          <div class="qris-placeholder">
+            <img id="qrisImg" alt="QRIS Pembayaran" style="width:160px;height:160px;object-fit:contain;border-radius:8px;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="total-bar">
+        <span>Total Pembayaran</span>
+        <span id="cartTotal" style="color:#34d399;">Rp0</span>
+      </div>
+
+      <button class="btn btn-wa" type="button" onclick="sendToWhatsApp()">
+        Konfirmasi Pembayaran via WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_WA = "6281573064755";
+
+    const topUpVariants = [
+      { label: "Paket Hemat", price: 1000 },
+      { label: "Paket Mini", price: 5000 },
+      { label: "Paket Starter", price: 10000 },
+      { label: "Paket Basic", price: 20000 },
+      { label: "Paket Reguler", price: 50000 },
+      { label: "Paket Pro", price: 100000 },
+      { label: "Paket Sultan 250K", price: 250000 },
+      { label: "Paket Sultan 500K", price: 500000 },
+      { label: "Paket Max 1JT", price: 1000000 }
+    ];
+
+    const products = [
+      // Aplikasi Premium
+      {
+        id: "am",
+        name: "Alight Motion Pro",
+        category: "app",
+        badge: "AM",
+        color: "linear-gradient(135deg, #0ea5e9, #10b981)",
+        variants: [
+          { label: "1 Bulan", price: 100 },
+          { label: "1 Tahun", price: 1000 }
+        ]
+      },
+      {
+        id: "netflix",
+        name: "Netflix Premium",
+        category: "app",
+        badge: "N",
+        color: "linear-gradient(135deg, #dc2626, #7f1d1d)",
+        variants: [
+          { label: "1 Bulan", price: 15000 },
+          { label: "1 Tahun", price: 20000 }
+        ]
+      },
+      {
+        id: "capcut",
+        name: "CapCut Pro",
+        category: "app",
+        badge: "CC",
+        color: "linear-gradient(135deg, #111827, #374151)",
+        variants: [
+          { label: "1 Minggu", price: 9000 },
+          { label: "1 Bulan", price: 10000 }
+        ]
+      },
+      {
+        id: "canva",
+        name: "Canva Pro",
+        category: "app",
+        badge: "CV",
+        color: "linear-gradient(135deg, #06b6d4, #6366f1)",
+        variants: [
+          { label: "1 Bulan", price: 2000 }
+        ]
+      },
+      {
+        id: "wink",
+        name: "Wink VIP",
+        category: "app",
+        badge: "WK",
+        color: "linear-gradient(135deg, #ec4899, #8b5cf6)",
+        variants: [
+          { label: "1 Bulan", price: 5000 }
+        ]
+      },
+      {
+        id: "spotify",
+        name: "Spotify Premium",
+        category: "app",
+        badge: "SP",
+        color: "linear-gradient(135deg, #16a34a, #065f46)",
+        variants: [
+          { label: "1 Bulan", price: 9000 },
+          { label: "1 Tahun", price: 15000 }
+        ]
+      },
+      {
+        id: "youtube",
+        name: "YouTube Premium",
+        category: "app",
+        badge: "YT",
+        color: "linear-gradient(135deg, #ef4444, #991b1b)",
+        variants: [
+          { label: "1 Bulan", price: 5000 },
+          { label: "1 Tahun", price: 25000 }
+        ]
+      },
+      {
+        id: "disney",
+        name: "Disney+ Hotstar",
+        category: "app",
+        badge: "D+",
+        color: "linear-gradient(135deg, #1d4ed8, #1e3a8a)",
+        variants: [
+          { label: "1 Bulan", price: 15000 },
+          { label: "1 Tahun", price: 45000 }
+        ]
+      },
+
+      // Top Up Game (1K sampai 1JT)
+      {
+        id: "ff",
+        name: "Free Fire (FF)",
+        category: "game",
+        badge: "FF",
+        color: "linear-gradient(135deg, #f59e0b, #ea580c)",
+        variants: topUpVariants
+      },
+      {
+        id: "ml",
+        name: "Mobile Legends (ML)",
+        category: "game",
+        badge: "ML",
+        color: "linear-gradient(135deg, #3b82f6, #1d4ed8)",
+        variants: topUpVariants
+      },
+      {
+        id: "pubg",
+        name: "PUBG Mobile",
+        category: "game",
+        badge: "PG",
+        color: "linear-gradient(135deg, #ca8a04, #713f12)",
+        variants: topUpVariants
+      },
+      {
+        id: "genshin",
+        name: "Genshin Impact",
+        category: "game",
+        badge: "GI",
+        color: "linear-gradient(135deg, #06b6d4, #0e7490)",
+        variants: topUpVariants
+      },
+      {
+        id: "valorant",
+        name: "Valorant Points",
+        category: "game",
+        badge: "VL",
+        color: "linear-gradient(135deg, #f43f5e, #881337)",
+        variants: topUpVariants
+      },
+      {
+        id: "roblox",
+        name: "Roblox (Robux)",
+        category: "game",
+        badge: "RB",
+        color: "linear-gradient(135deg, #475569, #0f172a)",
+        variants: topUpVariants
+      },
+      {
+        id: "codm",
+        name: "Call of Duty Mobile",
+        category: "game",
+        badge: "CD",
+        color: "linear-gradient(135deg, #22c55e, #14532d)",
+        variants: topUpVariants
+      },
+      {
+        id: "hok",
+        name: "Honor of Kings",
+        category: "game",
+        badge: "HK",
+        color: "linear-gradient(135deg, #a855f7, #581c87)",
+        variants: topUpVariants
+      }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let cart = [];
+
+    const formatRp = (num) => "Rp" + Number(num).toLocaleString("id-ID");
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">Produk tidak ditemukan. Coba kata kunci lain.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const options = p.variants
+          .map((v, i) => `<option value="${i}">${v.label} - ${formatRp(v.price)}</option>`)
+          .join("");
+        const initialPrice = formatRp(p.variants[0].price);
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="icon-box" style="background:${p.color}">${p.badge}</div>
+                <div>
+                  <div class="card-title">${p.name}</div>
+                  <div class="card-cat">${p.category === "app" ? "Aplikasi Premium" : "Top Up Game"}</div>
+                </div>
+              </div>
+
+              <select class="variant-select" id="select-${p.id}" onchange="updatePrice('${p.id}')">
+                ${options}
+              </select>
+
+              <div class="price-row">
+                <span class="price-label">Harga</span>
+                <span class="price-value" id="price-${p.id}">${initialPrice}</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-outline" onclick="addToCart('${p.id}')">+ Keranjang</button>
+              <button class="btn btn-primary" onclick="buyNow('${p.id}')">Beli Sekarang</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updatePrice(productId) {
+      const product = products.find(p => p.id === productId);
+      const select = document.getElementById(`select-${productId}`);
+      const variant = product.variants[select.value];
+      document.getElementById(`price-${productId}`).textContent = formatRp(variant.price);
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const select = document.getElementById(`select-${productId}`);
+      const variant = product.variants[select.value];
+
+      cart.push({
+        id: Date.now() + Math.random(),
+        name: product.name,
+        category: product.category,
+        variant: variant.label,
+        price: variant.price
+      });
+
+      updateCartUI();
+    }
+
+    function buyNow(productId) {
+      addToCart(productId);
+      openCheckout();
+    }
+
+    function removeFromCart(itemId) {
+      cart = cart.filter(item => item.id !== itemId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById("cartCount").textContent = cart.length;
+      const list = document.getElementById("cartList");
+      const hasApp = cart.some(item => item.category === "app");
+      const hasGame = cart.some(item => item.category === "game");
+
+      // Tampilkan / sembunyikan kolom sesuai isi keranjang
+      document.getElementById("apkQtyGroup").style.display = hasApp ? "block" : "none";
+      document.getElementById("gameIdGroup").style.display = hasGame ? "block" : "none";
+
+      const apkQtyInput = document.getElementById("apkQty");
+      const qty = Math.max(1, parseInt(apkQtyInput.value, 10) || 1);
+
+      if (cart.length === 0) {
+        list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:14px;background:var(--surface-2);border-radius:12px;">Keranjang masih kosong. Pilih produk dulu ya.</div>`;
+        document.getElementById("cartTotal").textContent = "Rp0";
+        return;
+      }
+
+      let total = 0;
+      list.innerHTML = cart.map(item => {
+        const itemTotal = item.category === "app" ? item.price * qty : item.price;
+        total += itemTotal;
+        const qtyLabel = item.category === "app" ? ` • ${qty} stok` : "";
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <strong>${item.name}</strong>
+              <span>${item.variant}${qtyLabel} • ${formatRp(itemTotal)}</span>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${item.id})">Hapus</button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cartTotal").textContent = formatRp(total);
+    }
+
+    function openCheckout() {
+      updateCartUI();
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function toggleQris() {
+      const section = document.getElementById("qrisSection");
+      const btn = document.getElementById("toggleQrisBtn");
+      const isShown = section.classList.toggle("show");
+      btn.textContent = isShown ? "Sembunyikan QRIS" : "Tampilkan QRIS";
+    }
+
+    function handlePaymentChange() {
+      const method = document.getElementById("paymentMethod").value;
+      const section = document.getElementById("qrisSection");
+      const btn = document.getElementById("toggleQrisBtn");
+
+      if (method.startsWith("QRIS")) {
+        section.classList.add("show");
+        btn.textContent = "Sembunyikan QRIS";
+      } else {
+        section.classList.remove("show");
+        btn.textContent = "Tampilkan QRIS";
+      }
+    }
+
+    function copyNumber() {
+      navigator.clipboard.writeText("+62 815-7306-4755").then(() => {
+        alert("Nomor +62 815-7306-4755 berhasil disalin!");
+      });
+    }
+
+    function sendToWhatsApp() {
+      if (cart.length === 0) {
+        alert("Keranjang masih kosong. Tambahkan produk terlebih dahulu.");
+        return;
+      }
+
+      const hasApp = cart.some(item => item.category === "app");
+      const hasGame = cart.some(item => item.category === "game");
+
+      const name = document.getElementById("buyerName").value.trim() || "-";
+      const qty = Math.max(1, parseInt(document.getElementById("apkQty").value, 10) || 1);
+      const gameId = document.getElementById("gameId").value.trim() || "-";
+      const email = document.getElementById("buyerEmail").value.trim() || "-";
+      const method = document.getElementById("paymentMethod").value;
+
+      let total = 0;
+      const itemsText = cart
+        .map((item, i) => {
+          const itemTotal = item.category === "app" ? item.price * qty : item.price;
+          total += itemTotal;
+          const qtyInfo = item.category === "app" ? ` (${qty} stok)` : "";
+          return `${i + 1}. ${item.name} - ${item.variant}${qtyInfo} - ${formatRp(itemTotal)}`;
+        })
+        .join("\n");
+
+      let extraInfo = "";
+      if (hasApp) {
+        extraInfo += `\n*Jumlah Stok (APK):* ${qty}`;
+      }
+      if (hasGame) {
+        extraInfo += `\n*ID Game:* ${gameId}`;
+      }
+
+      const message = `Halo Admin ZeyyStore, saya mau order:\n\n${itemsText}\n\n*Total:* ${formatRp(total)}\n*Nama Pembeli:* ${name}${extraInfo}\n*Email:* ${email}\n*Metode Bayar:* ${method}\n\nSaya akan kirim bukti pembayaran ke sini.`;
+
+      const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    // Event Listeners
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", openCheckout);
+
+    document.getElementById("checkoutModal").addEventListener("click", (e) => {
+      if (e.target.id === "checkoutModal") closeCheckout();
+    });
+
+    // Generate QR Code placeholder untuk nomor pembayaran
+    document.getElementById("qrisImg").src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent("Pembayaran ZeyyStore: +6281573064755")}`;
+
+    // Init
+    renderProducts();
+  </script>
+</body>
+</html>
